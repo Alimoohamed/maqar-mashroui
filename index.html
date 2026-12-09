@@ -442,9 +442,10 @@ el("zoomOut").onclick=()=>{cam.s=Math.max(0.35,cam.s-0.12);applyCam()};
   sw.addEventListener("wheel",e=>{e.preventDefault();cam.s=Math.max(0.35,Math.min(1.5,cam.s+(e.deltaY<0?0.08:-0.08)));applyCam()},{passive:false});
   sw.addEventListener("click",e=>{
     if(moved>14)return; // كان سحبًا وليس ضغطة
-    const av=e.target.closest(".avatar");if(av){openPersonCard(av.dataset.person);return}
-    const zn=e.target.closest(".zone[data-dept]");if(zn){const r=layoutZones()[zn.dataset.dept];if(r)focusPoint(r.x+r.w/2,r.y+r.h/2,1.05);openDeptSheet(zn.dataset.dept);return}
-    const act=e.target.closest("[data-act]");if(act){
+    const hit=document.elementFromPoint(e.clientX,e.clientY);if(!hit)return;
+    const av=hit.closest(".avatar");if(av){openPersonCard(av.dataset.person);return}
+    const zn=hit.closest(".zone[data-dept]");if(zn){const r=layoutZones()[zn.dataset.dept];if(r)focusPoint(r.x+r.w/2,r.y+r.h/2,1.05);openDeptSheet(zn.dataset.dept);return}
+    const act=hit.closest("[data-act]");if(act){
       const a=act.dataset.act;
       if(a==="board")show("tasks");
       if(a==="reception")openReception();
